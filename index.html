@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernanda Linhares | Nutricionista Materno-Infantil e Esportiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --vinho: #7C1D1D;
+    --vinho-light: #9B2C2C;
+    --vinho-dark: #5A1414;
+    --oliva: #7A7B58;
+    --oliva-light: #9A9B74;
+    --oliva-dark: #5C5D3F;
+    --creme: #F0EDE7;
+    --creme-dark: #E4E0D8;
+    --branco: #FAF8F5;
+    --texto: #2C2420;
+    --texto-medio: #5A4F4A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--branco);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ── ORNAMENTO SVG reutilizável ── */
+  .ornament {
+    position: absolute;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  /* ══════════════════════════════════════
+     HERO / SOBRE
+  ══════════════════════════════════════ */
+  #sobre {
+    min-height: 100vh;
+    background: var(--creme);
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* container único que vira coluna no mobile */
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  /* coluna esquerda: foto */
+  .hero-photo-col {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 0 0 48px;
+    overflow: hidden;
+  }
+
+  .hero-photo-placeholder {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--creme-dark) 0%, #d4cfc7 100%);
+    border-radius: 240px 240px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-photo-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, var(--creme) 100%);
+  }
+
+  .photo-label {
+    position: absolute;
+    bottom: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--texto-medio);
+    font-size: 0.85rem;
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  /* stripe decorativa */
+  .hero-stripe {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, var(--vinho) 0%, var(--oliva) 100%);
+  }
+
+  /* coluna direita: texto */
+  .hero-text-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px 80px 48px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--vinho);
+    border: 1px solid var(--vinho);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--vinho-dark);
+    margin-bottom: 6px;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .hero-name span {
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .hero-crm {
+    font-size: 0.78rem;
+    color: var(--oliva);
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.9s 0.15s ease both;
+  }
+
+  .hero-specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .specialty-pill {
+    background: white;
+    border: 1px solid var(--creme-dark);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    color: var(--texto-medio);
+  }
+  .specialty-pill.destaque {
+    background: var(--oliva);
+    border-color: var(--oliva);
+    color: white;
+  }
+
+  .hero-bio {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--texto-medio);
+    max-width: 400px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.9s 0.25s ease both;
+  }
+
+  .hero-bio strong { color: var(--vinho); font-weight: 500; }
+
+  .btn-agendar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--vinho);
+    color: white;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: all 0.3s ease;
+    animation: fadeUp 0.9s 0.3s ease both;
+    width: fit-content;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-agendar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--vinho-light);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .btn-agendar:hover::before { transform: translateX(0); }
+  .btn-agendar span { position: relative; z-index: 1; }
+  .btn-agendar:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(124,29,29,0.3); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--oliva-dark);
+    text-decoration: none;
+    font-size: 0.88rem;
+    margin-top: 14px;
+    transition: gap 0.2s ease;
+    animation: fadeUp 0.9s 0.35s ease both;
+    width: fit-content;
+  }
+  .btn-secondary:hover { gap: 14px; }
+
+  /* ══════════════════════════════════════
+     FAIXA CREDENCIAIS
+  ══════════════════════════════════════ */
+  .cred-strip {
+    background: var(--vinho-dark);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .cred-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+
+  .cred-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--oliva-light);
+    flex-shrink: 0;
+  }
+
+  /* ══════════════════════════════════════
+     SEÇÃO PARA QUEM É
+  ══════════════════════════════════════ */
+  #para-quem {
+    padding: 100px 48px;
+    background: var(--branco);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--oliva);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--vinho-dark);
+    line-height: 1.2;
+  }
+
+  .section-title em { font-style: italic; color: var(--vinho); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--creme);
+    border-radius: 20px;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--creme-dark);
+  }
+
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.08); }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--vinho-dark);
+    margin-bottom: 10px;
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--texto-medio);
+  }
+
+  .card-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 80px 0 20px 0;
+    opacity: 0.12;
+  }
+
+  .card:nth-child(1) .card-accent { background: var(--vinho); }
+  .card:nth-child(2) .card-accent { background: var(--oliva); }
+  .card:nth-child(3) .card-accent { background: var(--vinho); }
+  .card:nth-child(4) .card-accent { background: var(--oliva); }
+
+  /* ══════════════════════════════════════
+     SEÇÃO ACOMPANHAMENTO
+  ══════════════════════════════════════ */
+  #acompanhamento {
+    background: linear-gradient(135deg, var(--vinho-dark) 0%, #8B2020 100%);
+    padding: 100px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #acompanhamento .section-label { color: rgba(255,255,255,0.5); }
+  #acompanhamento .section-title { color: white; }
+  #acompanhamento .section-title em { color: var(--oliva-light); }
+
+  .beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .beneficio-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.3s ease;
+  }
+
+  .beneficio-item:hover { background: rgba(255,255,255,0.12); }
+
+  .beneficio-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+  }
+
+  .beneficio-text {
+    color: rgba(255,255,255,0.88);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .beneficio-text strong { color: white; font-weight: 500; }
+
+  .aceitacao {
+    text-align: center;
+    margin-top: 56px;
+    padding: 36px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .aceitacao p {
+    color: rgba(255,255,255,0.8);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .btn-agendar-inv {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    color: var(--vinho-dark);
+    text-decoration: none;
+    padding: 15px 34px;
+    border-radius: 100px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .btn-agendar-inv:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
+
+  /* ══════════════════════════════════════
+     ESPECIALIDADES DETALHADAS
+  ══════════════════════════════════════ */
+  #especialidades {
+    padding: 100px 48px;
+    background: var(--creme);
+    overflow: hidden;
+  }
+
+  .esp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .esp-card {
+    background: white;
+    border-radius: 24px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    border-top: 4px solid var(--vinho);
+  }
+
+  .esp-card:nth-child(2) { border-top-color: var(--oliva); margin-top: 48px; }
+
+  .esp-emoji { font-size: 2.8rem; margin-bottom: 20px; display: block; }
+
+  .esp-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--vinho-dark);
+    margin-bottom: 14px;
+  }
+
+  .esp-card:nth-child(2) .esp-title { color: var(--oliva-dark); }
+
+  .esp-desc {
+    font-size: 0.92rem;
+    line-height: 1.72;
+    color: var(--texto-medio);
+    margin-bottom: 24px;
+  }
+
+  .esp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .esp-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--texto-medio);
+  }
+
+  .esp-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--vinho);
+    flex-shrink: 0;
+  }
+
+  .esp-card:nth-child(2) .esp-list li::before { background: var(--oliva); }
+
+  /* ══════════════════════════════════════
+     DEPOIMENTOS (placeholder elegante)
+  ══════════════════════════════════════ */
+  #depoimentos {
+    padding: 100px 48px;
+    background: var(--branco);
+    text-align: center;
+  }
+
+  .quote-destaque {
+    max-width: 700px;
+    margin: 0 auto 64px;
+  }
+
+  .quote-aspas {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    color: var(--creme-dark);
+    line-height: 0.5;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--texto);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .quote-author {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--oliva);
+  }
+
+  .depo-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .depo-card {
+    background: var(--creme);
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: left;
+    border: 1px solid var(--creme-dark);
+  }
+
+  .depo-stars { color: #C8952A; font-size: 0.9rem; margin-bottom: 12px; }
+
+  .depo-quote {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--texto-medio);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .depo-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--texto);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ══════════════════════════════════════
+     CONTATO / CTA FINAL
+  ══════════════════════════════════════ */
+  #contato {
+    padding: 100px 48px;
+    background: var(--creme);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contato-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .contato-inner .section-title { margin-bottom: 20px; }
+
+  .contato-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--texto-medio);
+    margin-bottom: 40px;
+  }
+
+  .contato-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-whats {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 15px 32px;
+    border-radius: 100px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .btn-whats:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(37,211,102,0.35); }
+
+  .btn-insta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--vinho-dark);
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 100px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border: 2px solid var(--vinho-dark);
+    transition: all 0.3s ease;
+  }
+
+  .btn-insta:hover { background: var(--vinho-dark); color: white; transform: translateY(-2px); }
+
+  .contato-info {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .contato-info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--texto-medio);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .contato-info-item:hover { color: var(--vinho); }
+
+  /* ══════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════ */
+  footer {
+    background: var(--vinho-dark);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: white;
+  }
+
+  .footer-logo span { font-style: italic; font-weight: 300; }
+
+  footer p {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.78rem;
+  }
+
+  /* ══════════════════════════════════════
+     ANIMAÇÕES
+  ══════════════════════════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ══════════════════════════════════════
+     LOGO FL SVG INLINE
+  ══════════════════════════════════════ */
+  .logo-fl {
+    position: absolute;
+    top: 28px;
+    right: 40px;
+    z-index: 10;
+  }
+
+  /* ══════════════════════════════════════
+     RESPONSIVO
+  ══════════════════════════════════════ */
+  @media (max-width: 768px) {
+    #sobre { min-height: auto; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-photo-col {
+      display: flex;
+      padding: 80px 40px 0;
+      justify-content: center;
+    }
+    .hero-photo-placeholder {
+      max-width: 280px;
+      border-radius: 160px 160px 0 0;
+    }
+    .hero-stripe { display: none; }
+    .hero-text-col { padding: 28px 28px 60px; }
+    .hero-name { font-size: 2.6rem; }
+    .logo-fl { top: 16px; right: 20px; }
+
+    .cred-strip { gap: 16px; padding: 16px 24px; }
+    .cred-item { font-size: 0.75rem; }
+
+    #para-quem, #acompanhamento, #especialidades, #depoimentos, #contato {
+      padding: 70px 24px;
+    }
+
+    .esp-grid { grid-template-columns: 1fr; }
+    .esp-card:nth-child(2) { margin-top: 0; }
+
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO / SOBRE ══════════ -->
+<section id="sobre">
+
+  <!-- Logo FL (inspirado na imagem) -->
+  <div class="logo-fl">
+    <svg width="64" height="56" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="2" y="44" font-family="Cormorant Garamond, serif" font-size="46" font-weight="700" fill="#7C1D1D" letter-spacing="-3">FL</text>
+      <!-- folhinha -->
+      <path d="M52 6 Q58 0 64 4 Q60 10 54 8 Z" fill="#7A7B58" opacity="0.8"/>
+      <path d="M56 4 Q60 -2 66 2" stroke="#7A7B58" stroke-width="1.5" fill="none" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <!-- Ornamentos de fundo -->
+  <svg class="ornament hero-bg-ornament-top" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="currentColor" style="position:absolute;top:-60px;right:-60px;width:320px;color:var(--vinho)">
+    <path d="M100 10 Q160 30 190 100 Q160 170 100 190 Q40 170 10 100 Q40 30 100 10Z" opacity="0.3"/>
+    <path d="M100 30 Q150 50 170 100 Q150 150 100 170 Q50 150 30 100 Q50 50 100 30Z" opacity="0.2"/>
+  </svg>
+
+  <svg class="ornament" style="bottom:-80px;left:-60px;width:340px;color:var(--oliva);position:absolute;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+    <path d="M100 10 Q160 30 190 100 Q160 170 100 190 Q40 170 10 100 Q40 30 100 10Z" opacity="0.3"/>
+  </svg>
+
+  <!-- Container único das colunas -->
+  <div class="hero-inner">
+
+  <!-- Coluna foto -->
+  <div class="hero-photo-col">
+    <div class="hero-stripe"></div>
+    <div class="hero-photo-placeholder">
+      <!-- Substituir pela foto real da Fernanda -->
+      <img src="https://i.ibb.co/7tM2zn4G/perfil3.png" alt="Fernanda Linhares">
+    </div>
+  </div>
+
+  <!-- Coluna texto -->
+  <div class="hero-text-col">
+    <span class="hero-tag">Nutricionista em Santos & Bertioga</span>
+
+    <h1 class="hero-name">
+      Fernanda<br><span>Linhares</span>
+    </h1>
+
+    <p class="hero-crm">NUTRICIONISTA · CRN3 87576 · UNIFESP</p>
+
+    <div class="hero-specialties">
+      <span class="specialty-pill destaque">Materno-Infantil</span>
+      <span class="specialty-pill destaque">Esportiva</span>
+      <span class="specialty-pill">Presencial</span>
+      <span class="specialty-pill">Online</span>
+    </div>
+
+    <p class="hero-bio">
+      Nutrição que <strong>respeita sua história</strong> e sua fase de vida.<br>
+      Juntos, construímos mudanças possíveis e sustentáveis — sem radicalismos, com constância.
+    </p>
+
+    <a href="https://wa.me/5513991376747?text=Olá%20Fernanda,%20gostaria%20de%20agendar%20uma%20avaliação!" class="btn-agendar">
+      <span>💚 Agendar Avaliação</span>
+    </a>
+
+    <a href="#acompanhamento" class="btn-secondary">
+      Saiba como funciona o acompanhamento →
+    </a>
+  </div>
+
+  </div><!-- /hero-inner -->
+</section>
+
+<!-- ══════════ FAIXA CREDENCIAIS ══════════ -->
+<div class="cred-strip">
+  <div class="cred-item"><span class="cred-dot"></span> Graduação UNIFESP</div>
+  <div class="cred-item"><span class="cred-dot"></span> Nutrição Materno-Infantil</div>
+  <div class="cred-item"><span class="cred-dot"></span> Nutrição Esportiva</div>
+  <div class="cred-item"><span class="cred-dot"></span> CRN3 87576</div>
+  <div class="cred-item"><span class="cred-dot"></span> Atendimento Online e Presencial</div>
+</div>
+
+<!-- ══════════ PARA QUEM É ══════════ -->
+<section id="para-quem">
+  <div class="section-header reveal">
+    <span class="section-label">Para quem é</span>
+    <h2 class="section-title">Você se identifica com<br><em>alguma dessas situações?</em></h2>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card reveal">
+      <span class="card-icon">🤰</span>
+      <h3 class="card-title">Gestante ou Lactante</h3>
+      <p class="card-desc">Precisa de orientação nutricional segura durante a gestação ou amamentação, respeitando as necessidades de mãe e bebê.</p>
+      <div class="card-accent"></div>
+    </div>
+
+    <div class="card reveal" style="transition-delay:0.1s">
+      <span class="card-icon">👶</span>
+      <h3 class="card-title">Mãe de Bebê ou Criança</h3>
+      <p class="card-desc">Quer entender introdução alimentar, seletividade e como garantir que seu filho cresça saudável com uma relação positiva com a comida.</p>
+      <div class="card-accent"></div>
+    </div>
+
+    <div class="card reveal" style="transition-delay:0.15s">
+      <span class="card-icon">🏃</span>
+      <h3 class="card-title">Pratica Atividade Física</h3>
+      <p class="card-desc">Busca mais desempenho, recuperação e composição corporal, com alimentação estratégica alinhada ao seu treino e seus objetivos.</p>
+      <div class="card-accent"></div>
+    </div>
+
+    <div class="card reveal" style="transition-delay:0.2s">
+      <span class="card-icon">😓</span>
+      <h3 class="card-title">Tentou e Não Conseguiu</h3>
+      <p class="card-desc">Já tentou mudar a alimentação sozinha mas sente que falta direção, consistência e alguém que entenda sua rotina de verdade.</p>
+      <div class="card-accent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ACOMPANHAMENTO ══════════ -->
+<section id="acompanhamento">
+  <!-- ornamento sutil -->
+  <svg style="position:absolute;top:-40px;right:-40px;width:280px;opacity:0.06" viewBox="0 0 200 200" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="90"/>
+  </svg>
+
+  <div class="section-header reveal">
+    <span class="section-label">O que você vai receber</span>
+    <h2 class="section-title">O acompanhamento é<br><em>muito mais que um plano</em></h2>
+  </div>
+
+  <div class="beneficios-grid">
+    <div class="beneficio-item reveal">
+      <span class="beneficio-num">01</span>
+      <p class="beneficio-text"><strong>Organização realista</strong> da alimentação, adaptada à sua rotina, suas preferências e seu ritmo de vida.</p>
+    </div>
+    <div class="beneficio-item reveal" style="transition-delay:0.08s">
+      <span class="beneficio-num">02</span>
+      <p class="beneficio-text"><strong>Ajustes contínuos</strong> ao longo do caminho, porque seu corpo e sua vida mudam — e o plano também muda.</p>
+    </div>
+    <div class="beneficio-item reveal" style="transition-delay:0.12s">
+      <span class="beneficio-num">03</span>
+      <p class="beneficio-text"><strong>Suporte real</strong> para tirar dúvidas e enfrentar os desafios do dia a dia sem se sentir sozinha(o).</p>
+    </div>
+    <div class="beneficio-item reveal" style="transition-delay:0.16s">
+      <span class="beneficio-num">04</span>
+      <p class="beneficio-text"><strong>Constância sem radicalismos</strong>, construindo hábitos que cabem na sua vida e duram de verdade.</p>
+    </div>
+    <div class="beneficio-item reveal" style="transition-delay:0.2s">
+      <span class="beneficio-num">05</span>
+      <p class="beneficio-text"><strong>Cuidado individual</strong>, respeitando sua história, sua fase de vida e o que faz sentido pra você.</p>
+    </div>
+    <div class="beneficio-item reveal" style="transition-delay:0.24s">
+      <span class="beneficio-num">06</span>
+      <p class="beneficio-text"><strong>Atendimento presencial</strong> em Santos e Bertioga, ou <strong>online</strong> de onde você estiver.</p>
+    </div>
+  </div>
+
+  <div class="aceitacao reveal">
+    <p>"Quer parar de tentar dar conta sozinha? Eu caminho com você em cada etapa."</p>
+    <a href="https://wa.me/5513991376747?text=Olá%20Fernanda,%20gostaria%20de%20agendar%20uma%20avaliação!" class="btn-agendar-inv">
+      💚 Quero começar agora
+    </a>
+  </div>
+</section>
+
+<!-- ══════════ ESPECIALIDADES ══════════ -->
+<section id="especialidades">
+  <div class="section-header reveal">
+    <span class="section-label">Especializações</span>
+    <h2 class="section-title">Duas áreas,<br><em>um cuidado completo</em></h2>
+  </div>
+
+  <div class="esp-grid">
+    <div class="esp-card reveal">
+      <span class="esp-emoji">🤱</span>
+      <h3 class="esp-title">Nutrição Materno-Infantil</h3>
+      <p class="esp-desc">Acompanhamento especializado para todas as fases da vida materno-infantil, da gestação ao crescimento saudável da criança.</p>
+      <ul class="esp-list">
+        <li>Nutrição na gestação e pré-natal</li>
+        <li>Alimentação na amamentação</li>
+        <li>Introdução alimentar do bebê</li>
+        <li>Seletividade alimentar infantil</li>
+        <li>Crescimento e desenvolvimento saudável</li>
+        <li>Relação positiva da criança com a comida</li>
+      </ul>
+    </div>
+
+    <div class="esp-card reveal" style="transition-delay:0.15s">
+      <span class="esp-emoji">🏅</span>
+      <h3 class="esp-title">Nutrição Esportiva</h3>
+      <p class="esp-desc">Estratégias nutricionais para potencializar seu desempenho, melhorar a recuperação e atingir seus objetivos com saúde.</p>
+      <ul class="esp-list">
+        <li>Alimentação pré e pós-treino</li>
+        <li>Composição corporal e emagrecimento</li>
+        <li>Ganho de massa muscular</li>
+        <li>Suplementação e hidratação</li>
+        <li>Performance e resistência</li>
+        <li>Corrida, musculação e esportes coletivos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEPOIMENTOS ══════════ -->
+<section id="depoimentos">
+  <div class="section-header reveal">
+    <span class="section-label">Histórias reais</span>
+    <h2 class="section-title">Quem já transformou<br><em>sua relação com a comida</em></h2>
+  </div>
+
+  <div class="depo-cards">
+    <div class="depo-card reveal">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-quote">"Nunca pensei que conseguiria fazer meu filho comer de forma tão tranquila. A Fernanda me orientou em cada passo da introdução alimentar."</p>
+      <span class="depo-name">Ana Paula · Mãe de bebê de 8 meses</span>
+    </div>
+    <div class="depo-card reveal" style="transition-delay:0.1s">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-quote">"Corri minha primeira meia maratona com a nutrição certinha. A Fernanda entendeu minha rotina e fez um plano que realmente funcionou."</p>
+      <span class="depo-name">Ricardo · Corredor amador</span>
+    </div>
+    <div class="depo-card reveal" style="transition-delay:0.18s">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-quote">"Durante a gestação, me sentia perdida com tanta informação. Com a Fernanda, encontrei segurança e um acompanhamento que respeitou meu corpo."</p>
+      <span class="depo-name">Juliana · 7 meses de gestação</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTATO / CTA FINAL ══════════ -->
+<section id="contato">
+  <!-- ornamentos -->
+  <svg style="position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:600px;opacity:0.05" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="200" cy="100" rx="190" ry="90" stroke="#7C1D1D" stroke-width="1"/>
+    <ellipse cx="200" cy="100" rx="140" ry="60" stroke="#7C1D1D" stroke-width="1"/>
+  </svg>
+
+  <div class="contato-inner">
+    <span class="section-label reveal">Vamos conversar?</span>
+    <h2 class="section-title reveal">Dê o primeiro passo<br><em>para cuidar de você</em></h2>
+    <p class="contato-desc reveal">
+      O acompanhamento nutricional é para quem quer ter apoio de verdade — não mais uma dieta para durar dois meses. Entre em contato e vamos juntos construir mudanças que cabem na sua vida.
+    </p>
+
+    <div class="contato-btns reveal">
+      <a href="https://wa.me/5513991376747?text=Olá%20Fernanda,%20gostaria%20de%20agendar%20uma%20avaliação!" class="btn-whats">
+        📱 WhatsApp · (13) 99137-6747
+      </a>
+      <a href="https://www.instagram.com/fernandalinhares.nutri/" target="_blank" class="btn-insta">
+        📸 @fernandalinhares.nutri
+      </a>
+    </div>
+
+    <div class="contato-info reveal">
+      <span class="contato-info-item">📍 Santos & Bertioga · SP</span>
+      <span class="contato-info-item">💻 Atendimento Online</span>
+      <span class="contato-info-item">🎓 UNIFESP · CRN3 87576</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-logo">FL · <span>Fernanda Linhares</span></div>
+  <p>Nutricionista Materno-Infantil e Esportiva · CRN3 87576</p>
+  <p style="color:rgba(255,255,255,0.3)">© 2025 Fernanda Linhares Nutricionista</p>
+</footer>
+
+<!-- ══════════ JS: Reveal on Scroll ══════════ -->
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
